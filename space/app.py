@@ -19,7 +19,7 @@ def coach(payload):
         raise gr.Error("Invalid input")
     data = json.loads(payload)
     instruction = (
-        'Grade the answer against each of the three criteria independently. '
+        'Grade each criterion independently. Default to false. Mark true ONLY for explicit evidence in the answer. Missing steps, implied knowledge and suggestions in your feedback do not count. If the answer omits validation, a validation criterion MUST be false. '
         'Return JSON only with "met" (three booleans in order) and "feedback" '
         '(two concise sentences on strengths and one concrete improvement).'
         if "answer" in data else
