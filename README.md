@@ -1,44 +1,133 @@
-# Aurum · AI Career & Interview Coach
+# 🚀 [Tips Hindawi](https://www.tipshindawi.com/) Challenge (June–July) 2026
 
-Compare a CV with a target role, turn missing evidence into practice tasks, and rehearse an interview. The catalog covers **131 roles in 11 fields** with **83 skill cards**.
+> 🏆 **Aurum** is my official submission for the **Tips Hindawi Challenge (June–July) 2026**.
 
-## Try the demo
+## 👤 Participant
 
-Choose **New analysis** and use the fictional sample CV. Select Data Analyst to see three matches out of five requirements. Try the interview, check the rubric and export the report as JSON. A custom title needs a description containing supported skills.
-
-| Mode | Analysis | Interview feedback |
-| --- | --- | --- |
-| Vercel | Keyword matching and skill cards | In-tab self-check |
-| Local practice | Python coach | Server-managed self-check |
-| Local GPU or Colab | Qwen3-4B-Instruct-2507, MiniLM, FAISS and LangChain | Model feedback with validated criteria |
-
-## Project structure
-
-| Folder | Contents |
+| Field | Value |
 | --- | --- |
-| [backend/app](backend/app) | Role catalog, coach pipeline, PDF extraction and private local server |
-| [backend/tests](backend/tests) | Local and hosted API tests |
-| [frontend](frontend) | Carbon and gold dashboard, roadmap, interviews and exports |
-| [notebooks](notebooks) | Self-contained Colab notebook with GPU setup |
-| [api](api) | Stateless Vercel Python endpoint |
-| [docs](docs) | Architecture, privacy and deployment notes |
+| Full Name | Ziad Ahmed |
+| Project Name | Aurum · AI Career & Interview Coach |
+| GitHub Username | [@ZiadAbdelraouf-cloud](https://github.com/ZiadAbdelraouf-cloud) |
+| Challenge Batch | June–July 2026 |
+| Training Program | Large Language Models (LLMs) Program |
+| Organization | [**Edrak for Ai**](https://edrak4ai.com/en) |
 
-## Local setup
+---
 
-Use Python 3.12 and a virtual environment. From the project root run
+## 📖 Project Overview
 
-```sh
+Aurum turns a CV and a target job into a study plan and a mock interview. For example, a Data Analyst candidate who lists SQL, Excel and Python can see which requirements still need evidence, practice those topics and use the feedback to decide what to study next.
+
+[Try the live demo](https://aurum-gilt-pi.vercel.app/) · [View the Colab notebook](notebooks/Aurum_Colab.ipynb) · [Read the architecture notes](docs/architecture.md)
+
+---
+
+## ✨ Features
+
+- Choose from **131 roles across 11 fields**, or enter a custom role with a job description.
+- Paste experience or upload a searchable PDF of up to 10 pages and 4 MB.
+- Compare the skills mentioned in your CV with role requirements and explore related jobs.
+- Build a roadmap from **83 skill cards** and practice interview questions about gaps.
+- Export a JSON report with your plan, answers and feedback.
+
+---
+
+## 🛠️ Technologies Used
+
+| Component | Technologies and purpose |
+| --- | --- |
+| [Frontend](frontend) | HTML, CSS and JavaScript for the carbon and gold dashboard |
+| [Backend](backend/app) | Python, Pydantic for input validation and pypdf for text extraction |
+| [Hosted practice](api/index.py) | Vercel Python function for keyword matching and browser-based interview self-assessment |
+| GPU inference | Qwen3-4B-Instruct-2507, PyTorch and Transformers for structured coaching and feedback |
+| Retrieval-augmented generation (RAG) | MiniLM embeddings, FAISS retrieval and LangChain to bring relevant CV excerpts and skill cards into the model prompt |
+
+The live demo runs in **practice mode**. Use Colab or a local GPU to run Qwen.
+
+---
+
+## ⚙️ Installation
+
+### Local practice mode
+
+With Python 3.12 installed, run these commands in Windows PowerShell from the repository root.
+
+```powershell
 python -m venv .venv
-# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m unittest discover -v
 python -m backend.app.server
 ```
 
-Open [the local workspace](http://127.0.0.1:8765). Keep this server on loopback. For GPU inference, install CUDA-enabled PyTorch and the packages in requirements-runtime.txt, then set CAREER_AI=1 before starting the server. Alternatively open [the notebook](notebooks/Aurum_Colab.ipynb) in Google Colab with a T4 GPU and run all cells.
+Open [Aurum on localhost](http://127.0.0.1:8765). Keep the local server bound to the loopback address.
 
-## Privacy and scope
+### Qwen on Google Colab or a local GPU
 
-Use fictional or redacted data for the hosted demo. CV text, job descriptions and uploaded PDFs are sent to the server for processing. Hosted interview answers and progress remain in the tab until reset or reload. Export files contain answers. No score should be used for hiring. See [architecture and deployment](docs/architecture.md).
+- **Colab** — Download [Aurum_Colab.ipynb](notebooks/Aurum_Colab.ipynb), upload it to [Google Colab](https://colab.research.google.com/), select a T4 GPU and run all cells.
+- **Local GPU** — Install CUDA-enabled PyTorch in the virtual environment, then run the following commands in place of the final server command above.
 
+```powershell
+python -m pip install -r requirements-runtime.txt
+$env:CAREER_AI = "1"
+python -m backend.app.server
+```
+
+---
+
+## 🚀 Usage
+
+1. Select **New analysis**, choose **Data Analyst** and click **Use sample CV**.
+2. Select **Analyze CV** to see matched skills and gaps. Adding a job description replaces the preset requirements.
+3. Open **Roadmap** to review practice tasks, then select **Start interview** from the overview.
+4. Answer each question and check your response against the rubric. Review the updated roadmap and select **Export** before reloading.
+
+> **Privacy** — Use fictional or redacted data on the hosted demo. The server processes CVs, PDFs and job descriptions. Interview answers stay in the browser tab until you reset or reload. Exported reports include your answers.
+
+---
+
+## 📸 Demo
+
+[Open Aurum on Vercel](https://aurum-gilt-pi.vercel.app/)
+
+![Aurum Data Analyst dashboard showing a 60% skill match and two skills to develop](https://github.com/user-attachments/assets/01be6057-cb28-4f49-a3a0-01d5d80a49fa)
+
+---
+
+## 📈 Results
+
+The live Data Analyst demo checks five requirements. Adding Power BI to the sample CV changes both the match percentage and the interview focus.
+
+| Test case | Matched requirements | Skill match | Skills still missing from the CV |
+| --- | --- | --- | --- |
+| Sample CV with SQL, Excel and Python | 3 of 5 | 60% | Power BI and statistics |
+| Same skills plus Power BI | 4 of 5 | 80% | Statistics |
+
+The second test opened a three-question interview starting with statistics. All **11 [backend tests](backend/tests)** passed locally, including coverage of the 131 preset roles.
+
+Skill match measures how many required skills appear in the CV. Keyword matching can miss context, so use the result for practice only. It cannot establish proficiency or suitability for hiring.
+
+---
+
+## 🔮 Future Improvements
+
+- Connect the hosted demo to a GPU inference endpoint for Qwen feedback.
+- Improve skill extraction to distinguish required skills, optional skills and negated statements.
+- Add Arabic CV analysis and bilingual interview practice.
+
+---
+
+## 📚 About the Challenge
+
+This project was developed as part of the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (June–July) 2026**.
+
+[Tips Hindawi](https://www.tipshindawi.com/) is the internships department of [**Edrak for Ai**](https://edrak4ai.com/en). The challenge encourages participants to build real-world projects, apply practical skills and showcase their work through GitHub.
+
+Visit [Tips Hindawi](https://www.tipshindawi.com/) for training programs and upcoming challenges.
+
+---
+
+## 📄 License
+
+This project is shared for educational and portfolio purposes.
