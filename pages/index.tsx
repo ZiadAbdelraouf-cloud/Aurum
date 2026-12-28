@@ -188,11 +188,25 @@ export default function Home() {
                     ? { name: value }
                     : {}),
               };
-        set(
-          meta?.hosted
-            ? update(s, action, value)
-            : await api<Report | null>(action, data),
-        );
+        if (meta?.hosted) {
+          const next = update(s, action, value);
+          if (action === "answer" && next && meta.model && next.mode !== "Practice only") {
+            const last = next.interview.at(-1)!;
+            try {
+              const grade = await api<Pick<typeof last, "score" | "review" | "feedback">>(
+                "answer", { skill: last.skill, question: last.question, answer: last.answer },
+              );
+              Object.assign(last, grade);
+              const scores = next.interview.flatMap(a => a.score === null ? [] : [a.score]);
+              next.average = Math.round(scores.reduce((a,b) => a+b, 0) / scores.length);
+            } catch {
+              throw Error("Qwen could not grade this answer. Your draft is still here. Try again later.");
+            }
+          }
+          set(next);
+        } else {
+          set(await api<Report | null>(action, data));
+        }
         if (action === "clear") {
           draft.current = { role: "Data Analyst", cv: "", jd: "" };
           fill(draft.current);
@@ -241,7 +255,7 @@ export default function Home() {
                   : meta?.model
                     ? inColab() || linked
                       ? "Colab · Qwen ready"
-                      : "Qwen ready"
+                      : meta.hosted ? "Qwen online service" : "Qwen ready"
                     : meta
                       ? inColab()
                         ? "Colab · Practice"
@@ -403,7 +417,9 @@ export default function Home() {
                     {lost
                       ? "Reconnect to resume AI coaching."
                       : meta.model
-                        ? "Qwen is connected. Start a new analysis for AI feedback."
+                        ? meta.hosted
+                          ? "New analyses use a private Hugging Face Space. If GPU time runs out, practice mode is available."
+                          : "Qwen is connected. Start a new analysis for AI feedback."
                         : "Practice uses catalog keywords and self-check rubrics."}
                   </p>
                   <p>
@@ -454,7 +470,7 @@ export default function Home() {
                     <>
                       {meta.hosted && (
                         <>
-                          <h4>Connect with Google Colab</h4>
+                          <h4>Optional Google Colab connection</h4>
                           <p>
                             Run all cells on a T4 GPU. In the final cell, choose
                             Open Aurum in a separate tab. Open Session settings
@@ -476,7 +492,9 @@ export default function Home() {
                         </>
                       )}
                       <p>
-                        Analysis inputs go to the server. Hosted progress resets
+                        Analysis inputs go to the server. {meta.hosted && meta.model &&
+                          "CV excerpts, role, skills and interview answers go to Qwen on Hugging Face. "}
+                        Hosted progress resets
                         on reload or after 30 minutes of inactivity. Exports
                         include answers.
                       </p>

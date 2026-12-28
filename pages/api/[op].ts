@@ -1,10 +1,19 @@
+import { admit, grade, modelName, personalize } from "../../lib/hosted";
+import { criteriaFor } from "../../lib/coach";
 import { extract } from "../../lib/pdf";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { metadata, analyze, InvalidProfile } from "../../lib/coach";
 
 export const config = { api: { bodyParser: false } };
 const local = process.env.CAREER_AI === "1" && !process.env.VERCEL;
+const hosted = !local && !!process.env.AURUM_HF_TOKEN?.trim();
+export const maxDuration = 90;
 const worker = "http://127.0.0.1:8765";
+
+function client(req: NextApiRequest) {
+  return String(req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] ||
+    req.socket.remoteAddress || "unknown").split(",")[0].trim().slice(0, 64);
+}
 
 async function inference(
   req: NextApiRequest,
@@ -45,6 +54,7 @@ export default async function handler(
       "session",
       "pdf",
       "analyze",
+      ...(hosted ? ["answer"] : []),
       ...(local ? ["answer", "task", "restart", "clear"] : []),
     ].includes(op)
   )
@@ -101,6 +111,7 @@ export default async function handler(
     if (op === "session")
       return res.json({
         ...metadata,
+        model: hosted ? modelName : null,
         state: analyze({ role: "Data Analyst", cv: metadata.sample }, true),
       });
     let input: unknown;
@@ -109,7 +120,20 @@ export default async function handler(
     } catch {
       return fail(400, "Invalid JSON.");
     }
-    return res.json(analyze(input));
+    if (op === "answer") {
+      const { question, answer, skill } = (input ?? {}) as Record<string, unknown>;
+      const criteria = criteriaFor(skill);
+      if (!criteria || typeof question !== "string" || !question.trim() ||
+          question.length > 500 || typeof answer !== "string" ||
+          !answer.trim() || answer.length > 2500)
+        return fail(422, "Invalid question or answer.");
+      if (!admit(client(req))) return fail(429, "Wait a minute before submitting again.");
+      return res.json(await grade(question, answer, criteria));
+    }
+    const report = analyze(input);
+    if (!hosted) return res.json(report);
+    if (!admit(client(req))) return fail(429, "Wait a minute before submitting again.");
+    return res.json(await personalize(report, (input as { cv: string }).cv));
   } catch (error) {
     if (error instanceof InvalidProfile) return fail(422, error.message);
     return fail(

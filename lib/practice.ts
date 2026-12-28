@@ -45,7 +45,11 @@ export function update(
         : [...s.done, value],
     };
   }
-  const interview = action === "restart" ? [] : [...s.interview];
+  if (action === "restart") return {
+    ...s, interview: [], average: null, roadmap: s.basePlan,
+    question: s.cards[0].question, topic: s.cards[0].skill,
+  };
+  const interview = [...s.interview];
   if (action === "answer") {
     const card = s.cards[interview.length];
     if (!card || !value.trim() || value.length > 2500)

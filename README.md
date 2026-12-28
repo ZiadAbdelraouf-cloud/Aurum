@@ -39,15 +39,13 @@ Aurum turns a CV and a target job into a study plan and a mock interview. For ex
 | --- | --- |
 | [Frontend](frontend) | Next.js, React, TypeScript and CSS for the carbon and gold dashboard |
 | [Backend](pages/api) | Node.js 24, Next.js API routes and unpdf for text extraction |
-| [Hosted practice](lib/coach.ts) | Node.js on Vercel for keyword matching and browser-based interview self-assessment |
+| [Hosted coaching](lib/hosted.ts) | Node.js on Vercel for skill matching and private Hugging Face inference |
 | GPU inference | Qwen3-4B-Instruct-2507, PyTorch and Transformers for structured coaching and feedback |
 | Retrieval-augmented generation (RAG) | MiniLM embeddings, FAISS retrieval and LangChain to bring relevant CV excerpts and skill cards into the model prompt |
 
-The live demo uses **practice mode** unless connected to your active Colab window. To use Qwen with the same Next.js interface, open the [notebook in Colab](https://colab.research.google.com/github/ZiadAbdelraouf-cloud/Aurum/blob/main/notebooks/Aurum_Colab.ipynb) with repository access or upload the notebook file. Select a T4 GPU and run all cells. In the last cell, use the dashboard or open its separate tab. Look for **Colab · Qwen ready** before selecting **New analysis**. Keep the notebook and runtime open. To enable the normal [Vercel homepage](https://aurum-gilt-pi.vercel.app/), click **Open Aurum in a separate tab** in the notebook output. In that tab choose **Session settings → Connect homepage → Open connected homepage**. Keep the notebook and connector tab open. The homepage rediscovers the connection on refresh in the same browser profile. Other users and browsers need their own connection. A disconnected runtime must be restarted from Colab. A CPU run is labeled practice. Clear the session before sharing.
+Select **New analysis** on the live site. The opening example uses practice data. When the private Space is configured, the server asks Qwen for a CV tip and three interview questions. Qwen grades subsequent answers against three criteria. You can close Colab. Free GPU capacity is limited, and the first request may take longer after inactivity. If a new analysis falls back to practice, check the warning and try again later. If grading fails, keep the draft and retry.
 
----
-
-## ⚙️ Installation
+For the separate Colab workflow, run all cells on a T4 and open Aurum from the final cell. An explicitly paired notebook takes priority in that browser profile. Choose **Disconnect homepage** in the notebook-launched tab and reload the homepage to return to server inference.
 
 ### Local practice mode
 
@@ -74,7 +72,7 @@ $env:CAREER_AI = "1"
 python -m backend.app.server
 ```
 
-In a second PowerShell terminal set `$env:CAREER_AI = "1"` and run `npm run dev`. Open the web interface on port 3000. The Python worker on port 8765 is only for local inference. Vercel uses Node.js practice mode.
+In a second PowerShell terminal set `$env:CAREER_AI = "1"` and run `npm run dev`. Open the web interface on port 3000. The Python worker on port 8765 is only for local inference. Vercel uses the private Space when configured.
 
 ---
 
@@ -85,7 +83,7 @@ In a second PowerShell terminal set `$env:CAREER_AI = "1"` and run `npm run dev`
 3. Open **Roadmap** to review practice tasks, then select **Start interview** from the overview.
 4. Answer each question and check your response against the rubric. Review the updated roadmap and select **Export** before reloading.
 
-> **Privacy** — Use fictional or redacted data on the hosted demo. The server processes CVs, PDFs and job descriptions. Interview answers stay in the browser tab until you reset or reload. Exported reports include your answers.
+> **Privacy** — Use fictional or redacted data on the hosted demo. The server processes CVs, PDFs and job descriptions. Online coaching sends CV excerpts, role, skills, questions and answers to the private Hugging Face Space. The report resets when you reload. Exported reports include your answers.
 
 ---
 
@@ -114,7 +112,7 @@ Skill match measures how many required skills appear in the CV. Keyword matching
 
 ## 🔮 Future Improvements
 
-- Connect the hosted demo to a GPU inference endpoint for Qwen feedback.
+- Add shared rate limiting for larger deployments.
 - Improve skill extraction to distinguish required skills, optional skills and negated statements.
 - Add Arabic CV analysis and bilingual interview practice.
 

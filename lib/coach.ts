@@ -9,6 +9,9 @@ type Lookup = Record<string, string[]>;
 const roles: Lookup = catalog.roles,
   cards: Record<string, Card> = catalog.cards,
   aliases: Lookup = catalog.aliases;
+export function criteriaFor(skill: unknown) {
+  return typeof skill === "string" && Object.hasOwn(cards, skill) ? cards[skill].criteria : null;
+}
 const skills = Object.keys(cards);
 const terms = skills.map((skill) => {
   const names = [skill, ...(aliases[skill] ?? [])].map((x) =>

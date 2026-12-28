@@ -51,7 +51,9 @@ export function Profile({
       </div>
       <p>
         Use redacted or sample data. In Colab mode, your CV and answers go to
-        your notebook. Otherwise the server processes your CV.
+        your notebook. {meta.hosted && meta.model
+          ? "Online mode sends CV excerpts, role, skills and interview answers to a private Hugging Face Space."
+          : "Otherwise the server processes your CV."}
       </p>
       <label htmlFor="field">Career field</label>
       <select
