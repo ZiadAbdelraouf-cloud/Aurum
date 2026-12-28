@@ -1,7 +1,6 @@
 # 🚀 [Tips Hindawi](https://www.tipshindawi.com/) Challenge (June–July) 2026
 
 > 🏆 **Aurum** is my official submission for the **Tips Hindawi Challenge (June–July) 2026**.
-> **All rights reserved.** See the [license](LICENSE) before using this material.
 
 ## 👤 Participant
 
@@ -129,10 +128,6 @@ Visit [Tips Hindawi](https://www.tipshindawi.com/) for training programs and upc
 
 ---
 
-## License
+## 📄 License
 
-Copyright (c) 2026 Ziad Ahmed. All rights reserved.
-
-You may inspect Aurum on GitHub and try the hosted demo. Reusing the original code, design, notebooks or documentation requires prior written permission, including for coursework and noncommercial projects. GitHub's platform rights and applicable law still apply. See the [Aurum Proprietary License](LICENSE).
-
-Third-party materials retain their own licenses, including [Qwen's Apache License 2.0](models/Qwen3-4B-Instruct-2507/LICENSE).
+This project is shared for educational and portfolio purposes.
