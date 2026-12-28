@@ -43,7 +43,7 @@ Aurum turns a CV and a target job into a study plan and a mock interview. For ex
 | GPU inference | Qwen3-4B-Instruct-2507, PyTorch and Transformers for structured coaching and feedback |
 | Retrieval-augmented generation (RAG) | MiniLM embeddings, FAISS retrieval and LangChain to bring relevant CV excerpts and skill cards into the model prompt |
 
-The standalone live demo starts in **practice mode**. To use Qwen with the same Next.js interface, open the [notebook in Colab](https://colab.research.google.com/github/ZiadAbdelraouf-cloud/Aurum/blob/main/notebooks/Aurum_Colab.ipynb) with repository access or upload the notebook file. Select a T4 GPU and run all cells. In the last cell, use the dashboard or open its separate tab. Look for **Colab · Qwen ready** before selecting **New analysis**. Keep the notebook and runtime open. A CPU run is labeled practice. Clear the session before sharing.
+The live demo uses **practice mode** unless connected to your active Colab window. To use Qwen with the same Next.js interface, open the [notebook in Colab](https://colab.research.google.com/github/ZiadAbdelraouf-cloud/Aurum/blob/main/notebooks/Aurum_Colab.ipynb) with repository access or upload the notebook file. Select a T4 GPU and run all cells. In the last cell, use the dashboard or open its separate tab. Look for **Colab · Qwen ready** before selecting **New analysis**. Keep the notebook and runtime open. To enable the normal [Vercel homepage](https://aurum-gilt-pi.vercel.app/), click **Open Aurum in a separate tab** in the notebook output. In that tab choose **Session settings → Connect homepage → Open connected homepage**. Keep the notebook and connector tab open. The homepage rediscovers the connection on refresh in the same browser profile. Other users and browsers need their own connection. A disconnected runtime must be restarted from Colab. A CPU run is labeled practice. Clear the session before sharing.
 
 ---
 
@@ -62,6 +62,8 @@ npm run dev
 Open [Aurum on localhost](http://127.0.0.1:3000). For a production build, use `npm run build` followed by `npm start`.
 
 ### Qwen on Google Colab or a local GPU
+
+The [Python model loader](models/qwen3_4b.py) uses the official [Qwen3-4B-Instruct-2507 snapshot](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554). The [model directory](models/Qwen3-4B-Instruct-2507) includes the upstream architecture configuration, generation settings, weight index and Apache 2.0 license. The 8.04 GB of trained weights remain on Hugging Face. Run `python -m models.qwen3_4b` after installing the runtime dependencies to fetch all three shards into the Hugging Face cache. Inference loads them in 4-bit NF4 on a CUDA GPU. The hosted Node.js server does not download weights.
 
 - **Colab** — Download [Aurum_Colab.ipynb](notebooks/Aurum_Colab.ipynb), upload it to [Google Colab](https://colab.research.google.com/), select a T4 GPU and run all cells.
 - **Local GPU** — Create a Python 3.12 virtual environment, activate it and install CUDA-enabled PyTorch. In PowerShell, run the optional inference worker on loopback.

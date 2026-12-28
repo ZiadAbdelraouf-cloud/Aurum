@@ -19,3 +19,8 @@ Aurum-report.json
 next-env.d.ts
 *.tsbuildinfo
 out/
+
+*.safetensors
+*.gguf
+*.pt
+*.pth

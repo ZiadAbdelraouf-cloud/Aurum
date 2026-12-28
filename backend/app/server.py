@@ -83,7 +83,7 @@ def clear(entry):
 def extract(data):
     if not data.startswith(b"%PDF-"): raise HTTPException(422,"Choose a PDF file.")
     try:
-        p=subprocess.run([sys.executable,str(ROOT/"extract.py")],input=data,stdout=subprocess.PIPE,
+        p=subprocess.run([sys.executable,"-m","backend.app.extract"],cwd=ROOT.parents[1],input=data,stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,timeout=10,check=True)
         return {"text":p.stdout.decode("utf-8")}
     except (subprocess.SubprocessError,UnicodeError):

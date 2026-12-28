@@ -1,3 +1,4 @@
+import { discover, forward, serve, pairing } from "../lib/relay";
 import { inColab, notebook } from "../lib/colab";
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
@@ -10,12 +11,19 @@ import {
   type Session,
   type Action,
 } from "../lib/practice";
+let owner: string | null = null;
 async function api<T>(
   op: string,
   data?: object,
   signal?: AbortSignal,
 ): Promise<T> {
   if (inColab()) return notebook<T>(op, data, signal);
+  if (op === "session") {
+    const peer = await discover();
+    if (signal?.aborted) throw Error("Cancelled");
+    owner = peer;
+  }
+  if (owner) return forward<T>(owner, op, data, signal);
   const pdf = data instanceof File;
   const res = await fetch("/api/" + op, {
     signal,
@@ -47,6 +55,9 @@ function download({ version, cards, basePlan, ...report }: Report) {
 }
 const nav = { overview: "grid", roadmap: "map", interview: "mic" } as const;
 export default function Home() {
+  const [sharing, share] = useState(false);
+  const [linked, link] = useState(false);
+  const [lost, disconnect] = useState(false);
   const [route, setRoute] = useState<keyof typeof titles>("overview");
   const [meta, setMeta] = useState<Omit<Session, "state">>();
   const [s, set] = useState<Report | null>(null);
@@ -69,11 +80,8 @@ export default function Home() {
     const reset = () => {
       clearTimeout(timer);
       timer = window.setTimeout(() => {
-        if (inColab())
-          void notebook("clear", {})
-            .catch(() => {})
-            .finally(() => location.reload());
-        else location.reload();
+        // Other tabs may still be using the shared coach. Colab enforces expiry on access.
+        location.reload();
       }, 1800000);
     };
     reset();
@@ -82,6 +90,9 @@ export default function Home() {
     api<Session>("session", undefined, controller.signal)
       .then(({ state, ...info }) => {
         if (!controller.signal.aborted) {
+          link(!!owner);
+          if (inColab() && window.parent === window && info.model && pairing())
+            share(true);
           setMeta(info);
           set(state);
           wait("");
@@ -90,7 +101,7 @@ export default function Home() {
       .catch((err) => {
         if (!controller.signal.aborted) {
           fail(
-            inColab()
+            inColab() || owner
               ? err.message
               : "Could not open the workspace. Reload to retry.",
           );
@@ -109,6 +120,34 @@ export default function Home() {
     if (panel) dialog.current?.showModal();
     else dialog.current?.close();
   }, [panel]);
+  useEffect(() => {
+    if (!sharing || !inColab() || window.parent !== window || !meta?.model)
+      return;
+    const stop = serve(notebook, () =>
+      window.dispatchEvent(new Event("input")),
+    );
+    window.addEventListener("pagehide", stop);
+    return () => {
+      stop();
+      window.removeEventListener("pagehide", stop);
+    };
+  }, [sharing, meta]);
+  useEffect(() => {
+    if (!linked) return;
+    let mounted = true;
+    const check = async () => {
+      if (document.hidden || busy) return;
+      const peer = await discover(1800);
+      if (mounted && peer !== owner) disconnect(true);
+    };
+    const timer = setInterval(check, 20000);
+    window.addEventListener("focus", check);
+    return () => {
+      mounted = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+    };
+  }, [linked, busy]);
   async function run(label: string, work: () => Promise<void>) {
     if (busy) return;
     wait(label);
@@ -116,6 +155,11 @@ export default function Home() {
     try {
       await work();
     } catch (e) {
+      if (
+        e instanceof Error &&
+        /disconnect|connection lost|reconnect/i.test(e.message)
+      )
+        disconnect(true);
       fail(e instanceof Error ? e.message : "Try again.");
     } finally {
       wait("");
@@ -192,15 +236,17 @@ export default function Home() {
             <button id="mode" disabled={!meta} onClick={() => open("settings")}>
               <span className="dot" />
               <span id="engine">
-                {meta?.model
-                  ? inColab()
-                    ? "Colab · Qwen ready"
-                    : "Qwen ready"
-                  : meta
-                    ? inColab()
-                      ? "Colab · Practice"
-                      : "Practice mode"
-                    : "Connecting"}
+                {lost
+                  ? "Reconnect Colab"
+                  : meta?.model
+                    ? inColab() || linked
+                      ? "Colab · Qwen ready"
+                      : "Qwen ready"
+                    : meta
+                      ? inColab()
+                        ? "Colab · Practice"
+                        : "Practice mode"
+                      : "Connecting"}
               </span>
             </button>
             <button
@@ -215,6 +261,14 @@ export default function Home() {
         </div>
       </header>
       <main className="wrap" aria-busy={!!busy}>
+        {lost && (
+          <p className="warning" role="alert">
+            Colab disconnected. Reopen the connected tab, then{" "}
+            <button className="link" onClick={() => location.reload()}>
+              Reload Aurum
+            </button>
+          </p>
+        )}
         {meta ? (
           <>
             <div className="heading row">
@@ -346,15 +400,51 @@ export default function Home() {
                 <>
                   <h4>{meta.model || "Practice mode"}</h4>
                   <p>
-                    {meta.model
-                      ? "Qwen is connected. Start a new analysis for AI feedback."
-                      : "Practice uses catalog keywords and self-check rubrics."}
+                    {lost
+                      ? "Reconnect to resume AI coaching."
+                      : meta.model
+                        ? "Qwen is connected. Start a new analysis for AI feedback."
+                        : "Practice uses catalog keywords and self-check rubrics."}
                   </p>
                   <p>
                     Skill match measures requirements mentioned in the CV.
                     Keywords can include optional or negated skills.
                   </p>
-                  {inColab() ? (
+                  {inColab() &&
+                    window.parent === window &&
+                    meta.model &&
+                    typeof BroadcastChannel !== "undefined" && (
+                      <>
+                        <h4>Connect the homepage</h4>
+                        <p>
+                          Let Aurum tabs in this browser profile use your
+                          notebook and share the same analysis. Keep this tab
+                          and Colab open. Reload the homepage after connecting.
+                        </p>
+                        <button
+                          className="gold"
+                          onClick={() => {
+                            pairing(!sharing);
+                            share(!sharing);
+                          }}
+                        >
+                          {sharing ? "Disconnect homepage" : "Connect homepage"}
+                        </button>
+                        {sharing && (
+                          <p>
+                            <a
+                              className="link"
+                              href="/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Open connected homepage ↗
+                            </a>
+                          </p>
+                        )}
+                      </>
+                    )}
+                  {inColab() || linked ? (
                     <p>
                       CVs, PDFs and answers go to this notebook. Keep the
                       runtime and output open. Clear the session before sharing.
@@ -366,10 +456,10 @@ export default function Home() {
                         <>
                           <h4>Connect with Google Colab</h4>
                           <p>
-                            Select a T4 GPU and run all cells. Use the Aurum
-                            dashboard in the final cell or open its separate
-                            tab. Check for “Colab · Qwen ready” before starting
-                            a new analysis.
+                            Run all cells on a T4 GPU. In the final cell, choose
+                            Open Aurum in a separate tab. Open Session settings
+                            in that tab, select Connect homepage, then reload
+                            this page.
                           </p>
                           <a
                             className="link"
