@@ -1,3 +1,4 @@
+import { inColab, notebook } from "../lib/colab";
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import { Dashboard, titles } from "../frontend/Dashboard";
@@ -14,6 +15,7 @@ async function api<T>(
   data?: object,
   signal?: AbortSignal,
 ): Promise<T> {
+  if (inColab()) return notebook<T>(op, data, signal);
   const pdf = data instanceof File;
   const res = await fetch("/api/" + op, {
     signal,
@@ -66,7 +68,13 @@ export default function Home() {
     let timer: number;
     const reset = () => {
       clearTimeout(timer);
-      timer = window.setTimeout(() => location.reload(), 1800000);
+      timer = window.setTimeout(() => {
+        if (inColab())
+          void notebook("clear", {})
+            .catch(() => {})
+            .finally(() => location.reload());
+        else location.reload();
+      }, 1800000);
     };
     reset();
     const events = ["keydown", "pointerdown", "input"];
@@ -79,9 +87,13 @@ export default function Home() {
           wait("");
         }
       })
-      .catch(() => {
+      .catch((err) => {
         if (!controller.signal.aborted) {
-          fail("Could not open the workspace. Reload to retry.");
+          fail(
+            inColab()
+              ? err.message
+              : "Could not open the workspace. Reload to retry.",
+          );
           wait("");
         }
       });
@@ -181,9 +193,13 @@ export default function Home() {
               <span className="dot" />
               <span id="engine">
                 {meta?.model
-                  ? "Qwen ready"
+                  ? inColab()
+                    ? "Colab · Qwen ready"
+                    : "Qwen ready"
                   : meta
-                    ? "Practice mode"
+                    ? inColab()
+                      ? "Colab · Practice"
+                      : "Practice mode"
                     : "Connecting"}
               </span>
             </button>
@@ -331,18 +347,51 @@ export default function Home() {
                   <h4>{meta.model || "Practice mode"}</h4>
                   <p>
                     {meta.model
-                      ? "Qwen runs on the local GPU. Start a new analysis for AI feedback."
-                      : "Practice uses catalog keywords and self-check rubrics. See the README for Qwen setup."}
+                      ? "Qwen is connected. Start a new analysis for AI feedback."
+                      : "Practice uses catalog keywords and self-check rubrics."}
                   </p>
                   <p>
                     Skill match measures requirements mentioned in the CV.
                     Keywords can include optional or negated skills.
                   </p>
-                  <p>
-                    Analysis inputs are processed by the server. Hosted practice
-                    keeps progress in this tab until reload or 30 minutes of
-                    inactivity. Exports include answers.
-                  </p>
+                  {inColab() ? (
+                    <p>
+                      CVs, PDFs and answers go to this notebook. Keep the
+                      runtime and output open. Clear the session before sharing.
+                      Exports include answers.
+                    </p>
+                  ) : (
+                    <>
+                      {meta.hosted && (
+                        <>
+                          <h4>Connect with Google Colab</h4>
+                          <p>
+                            Select a T4 GPU and run all cells. Use the Aurum
+                            dashboard in the final cell or open its separate
+                            tab. Check for “Colab · Qwen ready” before starting
+                            a new analysis.
+                          </p>
+                          <a
+                            className="link"
+                            href="https://colab.research.google.com/github/ZiadAbdelraouf-cloud/Aurum/blob/main/notebooks/Aurum_Colab.ipynb"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Open notebook in Colab ↗
+                          </a>
+                          <p>
+                            Requires repository access. If you already have the
+                            Drive notebook, run its final connection cell.
+                          </p>
+                        </>
+                      )}
+                      <p>
+                        Analysis inputs go to the server. Hosted progress resets
+                        on reload or after 30 minutes of inactivity. Exports
+                        include answers.
+                      </p>
+                    </>
+                  )}
                   <button className="outline" onClick={() => open("clear")}>
                     Clear session
                   </button>

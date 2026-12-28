@@ -50,8 +50,8 @@ export function Profile({
         </button>
       </div>
       <p>
-        Use redacted or sample data. Analysis and PDFs are sent to the server
-        for processing.
+        Use redacted or sample data. In Colab mode, your CV and answers go to
+        your notebook. Otherwise the server processes your CV.
       </p>
       <label htmlFor="field">Career field</label>
       <select

@@ -22,6 +22,18 @@ export default {
           "Referrer-Policy": "no-referrer",
         }).map(([key, value]) => ({ key, value })),
       },
+      {
+        source: "/colab",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: csp.replace(
+              "frame-ancestors 'none'",
+              "frame-ancestors https://colab.research.google.com https://*.googleusercontent.com",
+            ),
+          },
+        ],
+      },
     ];
   },
 };
