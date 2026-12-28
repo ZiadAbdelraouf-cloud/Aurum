@@ -1,0 +1,2126 @@
+{
+  "cards": {
+    "Python": {
+      "skill": "Python",
+      "task": "Write a CSV cleanup function and test empty rows.",
+      "question": "How would you clean a CSV that has blank prices and duplicate orders?",
+      "criteria": [
+        "validate prices",
+        "deduplicate by order ID",
+        "test edge cases"
+      ]
+    },
+    "SQL": {
+      "skill": "SQL",
+      "task": "Join customers and orders and check the totals.",
+      "question": "How would you include customers with zero orders in a monthly count?",
+      "criteria": [
+        "left join",
+        "count non-null order IDs",
+        "group by customer"
+      ]
+    },
+    "Excel": {
+      "skill": "Excel",
+      "task": "Summarize monthly revenue with a pivot table.",
+      "question": "How would you check a revenue pivot before sharing it?",
+      "criteria": [
+        "check data types",
+        "verify filter range",
+        "reconcile totals"
+      ]
+    },
+    "Power BI": {
+      "skill": "Power BI",
+      "task": "Build a sales dashboard with date filters.",
+      "question": "How would you investigate a total that changes unexpectedly with a slicer?",
+      "criteria": [
+        "inspect relationships",
+        "check filter context",
+        "compare to source"
+      ]
+    },
+    "Statistics": {
+      "skill": "Statistics",
+      "task": "Compare two conversion rates with uncertainty intervals.",
+      "question": "What would make an A/B test result convincing?",
+      "criteria": [
+        "random assignment",
+        "adequate sample size",
+        "effect size and uncertainty"
+      ]
+    },
+    "Git": {
+      "skill": "Git",
+      "task": "Resolve a conflict on a practice branch.",
+      "question": "Two teammates edited the same line. How do you merge safely?",
+      "criteria": [
+        "inspect both changes",
+        "resolve markers",
+        "run tests"
+      ]
+    },
+    "REST APIs": {
+      "skill": "REST APIs",
+      "task": "Build a paginated orders endpoint.",
+      "question": "How would you design a list endpoint for thousands of orders?",
+      "criteria": [
+        "GET resource",
+        "pagination",
+        "validate parameters"
+      ]
+    },
+    "Testing": {
+      "skill": "Testing",
+      "task": "Write tests for a checkout function.",
+      "question": "How would you test a new discount rule?",
+      "criteria": [
+        "normal case",
+        "boundary values",
+        "invalid input"
+      ]
+    },
+    "Docker": {
+      "skill": "Docker",
+      "task": "Package an API and run it locally.",
+      "question": "How would you make a container build reproducible?",
+      "criteria": [
+        "pin base image",
+        "lock dependencies",
+        "test a clean build"
+      ]
+    },
+    "Machine learning": {
+      "skill": "Machine learning",
+      "task": "Compare a classifier with a baseline.",
+      "question": "How would you evaluate a classifier on rare complaints?",
+      "criteria": [
+        "stratify split",
+        "compare precision and recall",
+        "avoid leakage"
+      ]
+    },
+    "RAG": {
+      "skill": "RAG",
+      "task": "Index a handbook and test five questions.",
+      "question": "How would you debug an answer based on the wrong paragraph?",
+      "criteria": [
+        "inspect retrieved chunks",
+        "check chunk boundaries",
+        "measure retrieval on known questions"
+      ]
+    },
+    "Embeddings": {
+      "skill": "Embeddings",
+      "task": "Compare semantic search results for paraphrases.",
+      "question": "How would you check whether two paraphrases retrieve the same page?",
+      "criteria": [
+        "use same encoder",
+        "compare ranked results",
+        "verify relevant page"
+      ]
+    },
+    "LangChain": {
+      "skill": "LangChain",
+      "task": "Chain extraction and validation for five documents.",
+      "question": "How would you handle malformed JSON from a chain?",
+      "criteria": [
+        "specify schema",
+        "validate output",
+        "bounded retry"
+      ]
+    },
+    "JavaScript": {
+      "skill": "JavaScript",
+      "task": "Build an async search box.",
+      "question": "How would you prevent old results replacing newer ones?",
+      "criteria": [
+        "identify latest request",
+        "cancel or ignore stale responses",
+        "handle errors"
+      ]
+    },
+    "React": {
+      "skill": "React",
+      "task": "Build a filterable product list.",
+      "question": "Where should filter state live for two sibling components?",
+      "criteria": [
+        "common parent",
+        "pass props",
+        "derive filtered list"
+      ]
+    },
+    "CSS": {
+      "skill": "CSS",
+      "task": "Build a responsive card grid.",
+      "question": "How would you support narrow screens?",
+      "criteria": [
+        "flexible layout",
+        "responsive breakpoint",
+        "test overflow"
+      ]
+    },
+    "HTML": {
+      "skill": "HTML",
+      "task": "Create an accessible signup form.",
+      "question": "What makes a form usable without a mouse?",
+      "criteria": [
+        "semantic controls",
+        "associated labels",
+        "keyboard focus"
+      ]
+    },
+    "Algorithms": {
+      "skill": "Algorithms",
+      "task": "Compare two search algorithms.",
+      "question": "How would you compare two search algorithms and verify the result?",
+      "criteria": [
+        "input size",
+        "time complexity",
+        "space complexity"
+      ]
+    },
+    "System design": {
+      "skill": "System design",
+      "task": "Design a file sharing service.",
+      "question": "How would you design a file sharing service and verify the result?",
+      "criteria": [
+        "traffic estimate",
+        "storage choice",
+        "failure recovery"
+      ]
+    },
+    "Java": {
+      "skill": "Java",
+      "task": "Build a thread-safe order queue.",
+      "question": "How would you build a thread-safe order queue and verify the result?",
+      "criteria": [
+        "synchronization",
+        "error handling",
+        "concurrency test"
+      ]
+    },
+    "C++": {
+      "skill": "C++",
+      "task": "Implement a safe image buffer.",
+      "question": "How would you implement a safe image buffer and verify the result?",
+      "criteria": [
+        "ownership",
+        "bounds checks",
+        "resource cleanup"
+      ]
+    },
+    "C programming": {
+      "skill": "C programming",
+      "task": "Implement a fixed-size circular buffer.",
+      "question": "How would you implement a fixed-size circular buffer and verify the result?",
+      "criteria": [
+        "capacity",
+        "wraparound",
+        "overflow policy"
+      ]
+    },
+    "C#": {
+      "skill": "C#",
+      "task": "Build a .net order service.",
+      "question": "How would you build a .NET order service and verify the result?",
+      "criteria": [
+        "typed model",
+        "dependency injection",
+        "unit tests"
+      ]
+    },
+    "Go": {
+      "skill": "Go",
+      "task": "Build a bounded worker pool.",
+      "question": "How would you build a bounded worker pool and verify the result?",
+      "criteria": [
+        "channels",
+        "cancellation",
+        "worker limits"
+      ]
+    },
+    "Rust": {
+      "skill": "Rust",
+      "task": "Parse a binary file safely.",
+      "question": "How would you parse a binary file safely and verify the result?",
+      "criteria": [
+        "ownership",
+        "bounds checks",
+        "error propagation"
+      ]
+    },
+    "TypeScript": {
+      "skill": "TypeScript",
+      "task": "Validate form data from an api.",
+      "question": "How would you validate form data from an API and verify the result?",
+      "criteria": [
+        "typed interface",
+        "runtime validation",
+        "error handling"
+      ]
+    },
+    "Node.js": {
+      "skill": "Node.js",
+      "task": "Build an asynchronous upload endpoint.",
+      "question": "How would you build an asynchronous upload endpoint and verify the result?",
+      "criteria": [
+        "streaming",
+        "input limits",
+        "error handling"
+      ]
+    },
+    "PHP": {
+      "skill": "PHP",
+      "task": "Build a paginated product page.",
+      "question": "How would you build a paginated product page and verify the result?",
+      "criteria": [
+        "validation",
+        "parameter binding",
+        "pagination"
+      ]
+    },
+    "Kotlin": {
+      "skill": "Kotlin",
+      "task": "Restore a mobile screen after rotation.",
+      "question": "How would you restore a mobile screen after rotation and verify the result?",
+      "criteria": [
+        "state ownership",
+        "lifecycle",
+        "restoration test"
+      ]
+    },
+    "Swift": {
+      "skill": "Swift",
+      "task": "Build an offline ios list.",
+      "question": "How would you build an offline iOS list and verify the result?",
+      "criteria": [
+        "local storage",
+        "state updates",
+        "sync conflicts"
+      ]
+    },
+    "Flutter": {
+      "skill": "Flutter",
+      "task": "Create a cross-platform checkout screen.",
+      "question": "How would you create a cross-platform checkout screen and verify the result?",
+      "criteria": [
+        "widget layout",
+        "state management",
+        "device testing"
+      ]
+    },
+    "React Native": {
+      "skill": "React Native",
+      "task": "Build a cross-platform notification view.",
+      "question": "How would you build a cross-platform notification view and verify the result?",
+      "criteria": [
+        "permissions",
+        "platform differences",
+        "device testing"
+      ]
+    },
+    "Accessibility": {
+      "skill": "Accessibility",
+      "task": "Audit a checkout form.",
+      "question": "How would you audit a checkout form and verify the result?",
+      "criteria": [
+        "keyboard navigation",
+        "labels",
+        "contrast"
+      ]
+    },
+    "UX research": {
+      "skill": "UX research",
+      "task": "Test a signup flow with users.",
+      "question": "How would you test a signup flow with users and verify the result?",
+      "criteria": [
+        "participant choice",
+        "task design",
+        "success measures"
+      ]
+    },
+    "Figma": {
+      "skill": "Figma",
+      "task": "Prototype a responsive navigation bar.",
+      "question": "How would you prototype a responsive navigation bar and verify the result?",
+      "criteria": [
+        "components",
+        "breakpoints",
+        "interaction states"
+      ]
+    },
+    "Linux": {
+      "skill": "Linux",
+      "task": "Diagnose a slow process.",
+      "question": "How would you diagnose a slow process and verify the result?",
+      "criteria": [
+        "resource metrics",
+        "process logs",
+        "verification"
+      ]
+    },
+    "Networking": {
+      "skill": "Networking",
+      "task": "Diagnose intermittent connectivity.",
+      "question": "How would you diagnose intermittent connectivity and verify the result?",
+      "criteria": [
+        "DNS check",
+        "route check",
+        "packet loss"
+      ]
+    },
+    "Cloud": {
+      "skill": "Cloud",
+      "task": "Deploy a resilient web service.",
+      "question": "How would you deploy a resilient web service and verify the result?",
+      "criteria": [
+        "failure zones",
+        "access controls",
+        "cost estimate"
+      ]
+    },
+    "Kubernetes": {
+      "skill": "Kubernetes",
+      "task": "Roll out a service update.",
+      "question": "How would you roll out a service update and verify the result?",
+      "criteria": [
+        "readiness probes",
+        "rolling deployment",
+        "rollback"
+      ]
+    },
+    "Terraform": {
+      "skill": "Terraform",
+      "task": "Provision a repeatable staging environment.",
+      "question": "How would you provision a repeatable staging environment and verify the result?",
+      "criteria": [
+        "state management",
+        "plan review",
+        "variables"
+      ]
+    },
+    "CI/CD": {
+      "skill": "CI/CD",
+      "task": "Automate a release pipeline.",
+      "question": "How would you automate a release pipeline and verify the result?",
+      "criteria": [
+        "test gates",
+        "artifact versioning",
+        "rollback"
+      ]
+    },
+    "Observability": {
+      "skill": "Observability",
+      "task": "Investigate a latency spike.",
+      "question": "How would you investigate a latency spike and verify the result?",
+      "criteria": [
+        "latency percentiles",
+        "trace analysis",
+        "alert thresholds"
+      ]
+    },
+    "Databases": {
+      "skill": "Databases",
+      "task": "Speed up a slow lookup.",
+      "question": "How would you speed up a slow lookup and verify the result?",
+      "criteria": [
+        "query plan",
+        "index selection",
+        "write tradeoff"
+      ]
+    },
+    "ETL": {
+      "skill": "ETL",
+      "task": "Build a nightly customer import.",
+      "question": "How would you build a nightly customer import and verify the result?",
+      "criteria": [
+        "schema validation",
+        "incremental updates",
+        "retry safety"
+      ]
+    },
+    "Spark": {
+      "skill": "Spark",
+      "task": "Optimize a large join.",
+      "question": "How would you optimize a large join and verify the result?",
+      "criteria": [
+        "partitioning",
+        "skew",
+        "execution metrics"
+      ]
+    },
+    "Kafka": {
+      "skill": "Kafka",
+      "task": "Process duplicate order events.",
+      "question": "How would you process duplicate order events and verify the result?",
+      "criteria": [
+        "partition key",
+        "offset tracking",
+        "deduplication"
+      ]
+    },
+    "Data modeling": {
+      "skill": "Data modeling",
+      "task": "Design a sales warehouse.",
+      "question": "How would you design a sales warehouse and verify the result?",
+      "criteria": [
+        "table grain",
+        "dimensions",
+        "fact table"
+      ]
+    },
+    "Data quality": {
+      "skill": "Data quality",
+      "task": "Validate a daily sales feed.",
+      "question": "How would you validate a daily sales feed and verify the result?",
+      "criteria": [
+        "completeness",
+        "uniqueness",
+        "freshness"
+      ]
+    },
+    "Tableau": {
+      "skill": "Tableau",
+      "task": "Design a regional sales dashboard.",
+      "question": "How would you design a regional sales dashboard and verify the result?",
+      "criteria": [
+        "metric definition",
+        "filter behavior",
+        "source reconciliation"
+      ]
+    },
+    "Deep learning": {
+      "skill": "Deep learning",
+      "task": "Train a small image classifier.",
+      "question": "How would you train a small image classifier and verify the result?",
+      "criteria": [
+        "validation split",
+        "loss choice",
+        "overfitting check"
+      ]
+    },
+    "NLP": {
+      "skill": "NLP",
+      "task": "Classify multilingual feedback.",
+      "question": "How would you classify multilingual feedback and verify the result?",
+      "criteria": [
+        "tokenization",
+        "label quality",
+        "per-language evaluation"
+      ]
+    },
+    "Computer vision": {
+      "skill": "Computer vision",
+      "task": "Evaluate a traffic sign detector.",
+      "question": "How would you evaluate a traffic sign detector and verify the result?",
+      "criteria": [
+        "annotation quality",
+        "overlap threshold",
+        "missed detections"
+      ]
+    },
+    "LLMs": {
+      "skill": "LLMs",
+      "task": "Evaluate a question answering assistant.",
+      "question": "How would you evaluate a question answering assistant and verify the result?",
+      "criteria": [
+        "reference questions",
+        "groundedness",
+        "latency"
+      ]
+    },
+    "MLOps": {
+      "skill": "MLOps",
+      "task": "Deploy a versioned prediction service.",
+      "question": "How would you deploy a versioned prediction service and verify the result?",
+      "criteria": [
+        "model registry",
+        "drift monitoring",
+        "rollback"
+      ]
+    },
+    "Reinforcement learning": {
+      "skill": "Reinforcement learning",
+      "task": "Train a simulated navigation policy.",
+      "question": "How would you train a simulated navigation policy and verify the result?",
+      "criteria": [
+        "state representation",
+        "reward design",
+        "held-out evaluation"
+      ]
+    },
+    "Audio processing": {
+      "skill": "Audio processing",
+      "task": "Evaluate a speech recognizer.",
+      "question": "How would you evaluate a speech recognizer and verify the result?",
+      "criteria": [
+        "noise conditions",
+        "transcription labels",
+        "word error rate"
+      ]
+    },
+    "Security": {
+      "skill": "Security",
+      "task": "Protect a customer dashboard.",
+      "question": "How would you protect a customer dashboard and verify the result?",
+      "criteria": [
+        "least privilege",
+        "secure defaults",
+        "audit logging"
+      ]
+    },
+    "SIEM": {
+      "skill": "SIEM",
+      "task": "Triage an unusual login alert.",
+      "question": "How would you triage an unusual login alert and verify the result?",
+      "criteria": [
+        "correlate logs",
+        "check baseline",
+        "escalation decision"
+      ]
+    },
+    "Incident response": {
+      "skill": "Incident response",
+      "task": "Coordinate recovery from an outage.",
+      "question": "How would you coordinate recovery from an outage and verify the result?",
+      "criteria": [
+        "containment",
+        "evidence preservation",
+        "recovery checks"
+      ]
+    },
+    "IAM": {
+      "skill": "IAM",
+      "task": "Review access after a team transfer.",
+      "question": "How would you review access after a team transfer and verify the result?",
+      "criteria": [
+        "role mapping",
+        "revoke old access",
+        "verify audit trail"
+      ]
+    },
+    "Risk management": {
+      "skill": "Risk management",
+      "task": "Prioritize software risks.",
+      "question": "How would you prioritize software risks and verify the result?",
+      "criteria": [
+        "likelihood",
+        "business impact",
+        "mitigation owner"
+      ]
+    },
+    "Privacy": {
+      "skill": "Privacy",
+      "task": "Design a retention plan for user data.",
+      "question": "How would you design a retention plan for user data and verify the result?",
+      "criteria": [
+        "data inventory",
+        "retention period",
+        "deletion verification"
+      ]
+    },
+    "Test automation": {
+      "skill": "Test automation",
+      "task": "Automate a checkout regression test.",
+      "question": "How would you automate a checkout regression test and verify the result?",
+      "criteria": [
+        "stable selectors",
+        "isolated data",
+        "assertions"
+      ]
+    },
+    "Performance testing": {
+      "skill": "Performance testing",
+      "task": "Simulate peak checkout traffic.",
+      "question": "How would you simulate peak checkout traffic and verify the result?",
+      "criteria": [
+        "load profile",
+        "latency targets",
+        "bottleneck analysis"
+      ]
+    },
+    "Embedded systems": {
+      "skill": "Embedded systems",
+      "task": "Sample a sensor on a timer.",
+      "question": "How would you sample a sensor on a timer and verify the result?",
+      "criteria": [
+        "sampling rate",
+        "memory limits",
+        "timing validation"
+      ]
+    },
+    "Electronics": {
+      "skill": "Electronics",
+      "task": "Debug a noisy sensor reading.",
+      "question": "How would you debug a noisy sensor reading and verify the result?",
+      "criteria": [
+        "power stability",
+        "signal measurement",
+        "calibration"
+      ]
+    },
+    "Digital design": {
+      "skill": "Digital design",
+      "task": "Verify a hardware counter.",
+      "question": "How would you verify a hardware counter and verify the result?",
+      "criteria": [
+        "clock behavior",
+        "reset conditions",
+        "testbench"
+      ]
+    },
+    "Robotics": {
+      "skill": "Robotics",
+      "task": "Plan a safe indoor robot route.",
+      "question": "How would you plan a safe indoor robot route and verify the result?",
+      "criteria": [
+        "localization",
+        "obstacle detection",
+        "safe stop"
+      ]
+    },
+    "IoT": {
+      "skill": "IoT",
+      "task": "Monitor a remote temperature sensor.",
+      "question": "How would you monitor a remote temperature sensor and verify the result?",
+      "criteria": [
+        "message protocol",
+        "offline buffering",
+        "power budget"
+      ]
+    },
+    "Unity": {
+      "skill": "Unity",
+      "task": "Build a reusable game object pool.",
+      "question": "How would you build a reusable game object pool and verify the result?",
+      "criteria": [
+        "reuse policy",
+        "state reset",
+        "frame time"
+      ]
+    },
+    "Unreal Engine": {
+      "skill": "Unreal Engine",
+      "task": "Profile a complex game level.",
+      "question": "How would you profile a complex game level and verify the result?",
+      "criteria": [
+        "CPU timing",
+        "GPU timing",
+        "asset budget"
+      ]
+    },
+    "Graphics": {
+      "skill": "Graphics",
+      "task": "Render a lit 3d scene.",
+      "question": "How would you render a lit 3D scene and verify the result?",
+      "criteria": [
+        "coordinate transforms",
+        "lighting model",
+        "frame budget"
+      ]
+    },
+    "Game design": {
+      "skill": "Game design",
+      "task": "Balance a new tutorial level.",
+      "question": "How would you balance a new tutorial level and verify the result?",
+      "criteria": [
+        "learning goal",
+        "difficulty curve",
+        "playtest data"
+      ]
+    },
+    "Research": {
+      "skill": "Research",
+      "task": "Test a proposed algorithm experimentally.",
+      "question": "How would you test a proposed algorithm experimentally and verify the result?",
+      "criteria": [
+        "baseline",
+        "controlled variables",
+        "reproducibility"
+      ]
+    },
+    "Mathematics": {
+      "skill": "Mathematics",
+      "task": "Fit a numerical model to observations.",
+      "question": "How would you fit a numerical model to observations and verify the result?",
+      "criteria": [
+        "assumptions",
+        "error metric",
+        "stability"
+      ]
+    },
+    "Product management": {
+      "skill": "Product management",
+      "task": "Prioritize a feature request.",
+      "question": "How would you prioritize a feature request and verify the result?",
+      "criteria": [
+        "user problem",
+        "tradeoffs",
+        "success metric"
+      ]
+    },
+    "Agile": {
+      "skill": "Agile",
+      "task": "Plan a sprint with dependencies.",
+      "question": "How would you plan a sprint with dependencies and verify the result?",
+      "criteria": [
+        "capacity",
+        "dependencies",
+        "definition of done"
+      ]
+    },
+    "Requirements": {
+      "skill": "Requirements",
+      "task": "Specify a booking workflow.",
+      "question": "How would you specify a booking workflow and verify the result?",
+      "criteria": [
+        "stakeholders",
+        "exceptions",
+        "acceptance criteria"
+      ]
+    },
+    "Technical writing": {
+      "skill": "Technical writing",
+      "task": "Write an api quickstart.",
+      "question": "How would you write an API quickstart and verify the result?",
+      "criteria": [
+        "prerequisites",
+        "working example",
+        "expected response"
+      ]
+    },
+    "IT support": {
+      "skill": "IT support",
+      "task": "Resolve a recurring service ticket.",
+      "question": "How would you resolve a recurring service ticket and verify the result?",
+      "criteria": [
+        "reproduce issue",
+        "isolate cause",
+        "confirm resolution"
+      ]
+    },
+    "ERP": {
+      "skill": "ERP",
+      "task": "Configure an order approval workflow.",
+      "question": "How would you configure an order approval workflow and verify the result?",
+      "criteria": [
+        "permission roles",
+        "approval conditions",
+        "acceptance testing"
+      ]
+    },
+    "CRM": {
+      "skill": "CRM",
+      "task": "Configure a sales pipeline.",
+      "question": "How would you configure a sales pipeline and verify the result?",
+      "criteria": [
+        "record fields",
+        "stage rules",
+        "report validation"
+      ]
+    },
+    "Blockchain": {
+      "skill": "Blockchain",
+      "task": "Design a transaction tracking dashboard.",
+      "question": "How would you design a transaction tracking dashboard and verify the result?",
+      "criteria": [
+        "confirmation status",
+        "duplicate events",
+        "reconciliation"
+      ]
+    }
+  },
+  "groups": {
+    "Software & web": [
+      "Backend Developer",
+      "Frontend Developer",
+      "Software Engineer",
+      "Full Stack Developer",
+      "Web Developer",
+      "Java Developer",
+      "Python Developer",
+      ".NET Developer",
+      "C++ Developer",
+      "Go Developer",
+      "Rust Developer",
+      "PHP Developer",
+      "Node.js Developer",
+      "React Developer",
+      "API Developer",
+      "Software Architect",
+      "Systems Programmer",
+      "Compiler Engineer",
+      "Distributed Systems Engineer",
+      "Desktop Application Developer",
+      "Blockchain Developer"
+    ],
+    "AI & machine learning": [
+      "AI Engineer",
+      "Machine Learning Engineer",
+      "Deep Learning Engineer",
+      "Generative AI Engineer",
+      "LLM Engineer",
+      "AI Agent Developer",
+      "Prompt Engineer",
+      "RAG Engineer",
+      "NLP Engineer",
+      "Computer Vision Engineer",
+      "Reinforcement Learning Engineer",
+      "Speech AI Engineer",
+      "MLOps Engineer",
+      "AI Research Scientist",
+      "AI Safety Engineer"
+    ],
+    "Data & analytics": [
+      "Data Analyst",
+      "Data Scientist",
+      "Data Engineer",
+      "Analytics Engineer",
+      "Big Data Engineer",
+      "BI Developer",
+      "Business Intelligence Analyst",
+      "Power BI Developer",
+      "Product Analyst",
+      "Database Administrator",
+      "Database Developer",
+      "Data Architect",
+      "Data Governance Analyst",
+      "Data Quality Engineer",
+      "Quantitative Analyst"
+    ],
+    "Mobile & UX": [
+      "Mobile App Developer",
+      "Android Developer",
+      "iOS Developer",
+      "Flutter Developer",
+      "React Native Developer",
+      "UI/UX Designer",
+      "UX Researcher",
+      "Product Designer",
+      "Accessibility Engineer"
+    ],
+    "Cloud & infrastructure": [
+      "DevOps Engineer",
+      "Cloud Engineer",
+      "Cloud Architect",
+      "AWS Engineer",
+      "Azure Engineer",
+      "Google Cloud Engineer",
+      "Site Reliability Engineer",
+      "Platform Engineer",
+      "Infrastructure Engineer",
+      "Network Engineer",
+      "Network Administrator",
+      "Systems Administrator",
+      "Systems Engineer",
+      "IT Support Specialist",
+      "Technical Support Engineer",
+      "Release Engineer"
+    ],
+    "Cybersecurity": [
+      "Cybersecurity Analyst",
+      "SOC Analyst",
+      "Security Engineer",
+      "Application Security Engineer",
+      "Cloud Security Engineer",
+      "Network Security Engineer",
+      "DevSecOps Engineer",
+      "Incident Responder",
+      "Digital Forensics Analyst",
+      "Threat Intelligence Analyst",
+      "Penetration Tester",
+      "IAM Engineer",
+      "GRC Analyst",
+      "Privacy Engineer",
+      "Security Architect"
+    ],
+    "Quality engineering": [
+      "QA Engineer",
+      "Manual Tester",
+      "QA Automation Engineer",
+      "SDET",
+      "Performance Test Engineer"
+    ],
+    "Hardware & robotics": [
+      "Embedded Software Engineer",
+      "Firmware Engineer",
+      "Computer Hardware Engineer",
+      "FPGA Engineer",
+      "IoT Engineer",
+      "Robotics Engineer",
+      "Autonomous Systems Engineer"
+    ],
+    "Games & graphics": [
+      "Game Developer",
+      "Unity Developer",
+      "Unreal Engine Developer",
+      "Graphics Programmer",
+      "AR/VR Developer",
+      "Technical Artist",
+      "Game Designer"
+    ],
+    "Research & computing": [
+      "Computer Science Researcher",
+      "Algorithm Engineer",
+      "HPC Engineer",
+      "Quantum Computing Researcher",
+      "Bioinformatics Analyst",
+      "Computational Scientist",
+      "Computer Science Instructor"
+    ],
+    "Product & enterprise": [
+      "Business Analyst",
+      "Systems Analyst",
+      "Technical Product Manager",
+      "IT Project Manager",
+      "Scrum Master",
+      "Engineering Manager",
+      "Solutions Architect",
+      "Solutions Engineer",
+      "Technical Writer",
+      "Developer Advocate",
+      "ERP Developer",
+      "Odoo Developer",
+      "Salesforce Developer",
+      "IT Consultant"
+    ]
+  },
+  "roles": {
+    "Data Analyst": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Statistics",
+      "Python"
+    ],
+    "Backend Developer": [
+      "Python",
+      "REST APIs",
+      "SQL",
+      "Testing",
+      "Docker",
+      "Git"
+    ],
+    "AI Engineer": [
+      "Python",
+      "Machine learning",
+      "Embeddings",
+      "RAG",
+      "LangChain",
+      "Git"
+    ],
+    "Frontend Developer": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Git",
+      "Testing"
+    ],
+    "Software Engineer": [
+      "Algorithms",
+      "Git",
+      "Testing",
+      "System design",
+      "Python"
+    ],
+    "Full Stack Developer": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "Web Developer": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "REST APIs",
+      "Git"
+    ],
+    "Java Developer": [
+      "Java",
+      "SQL",
+      "REST APIs",
+      "Git",
+      "Testing"
+    ],
+    "Python Developer": [
+      "Python",
+      "Testing",
+      "Git",
+      "REST APIs",
+      "SQL"
+    ],
+    ".NET Developer": [
+      "C#",
+      "SQL",
+      "REST APIs",
+      "Testing",
+      "Git"
+    ],
+    "C++ Developer": [
+      "C++",
+      "Algorithms",
+      "Git",
+      "Testing",
+      "Linux"
+    ],
+    "Go Developer": [
+      "Go",
+      "REST APIs",
+      "Docker",
+      "Testing",
+      "Git"
+    ],
+    "Rust Developer": [
+      "Rust",
+      "Linux",
+      "Algorithms",
+      "Testing",
+      "Git"
+    ],
+    "PHP Developer": [
+      "PHP",
+      "SQL",
+      "HTML",
+      "JavaScript",
+      "Git"
+    ],
+    "Node.js Developer": [
+      "Node.js",
+      "TypeScript",
+      "REST APIs",
+      "Databases",
+      "Git"
+    ],
+    "React Developer": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "Testing",
+      "Accessibility"
+    ],
+    "API Developer": [
+      "REST APIs",
+      "SQL",
+      "Testing",
+      "Security",
+      "Git"
+    ],
+    "Software Architect": [
+      "System design",
+      "Databases",
+      "Cloud",
+      "Security",
+      "Technical writing"
+    ],
+    "Systems Programmer": [
+      "C programming",
+      "C++",
+      "Linux",
+      "Algorithms",
+      "Testing"
+    ],
+    "Compiler Engineer": [
+      "C++",
+      "Algorithms",
+      "Testing",
+      "Linux",
+      "Rust"
+    ],
+    "Distributed Systems Engineer": [
+      "System design",
+      "Go",
+      "Kafka",
+      "Databases",
+      "Observability"
+    ],
+    "Desktop Application Developer": [
+      "C#",
+      "C++",
+      "Testing",
+      "Git",
+      "Accessibility"
+    ],
+    "Blockchain Developer": [
+      "Blockchain",
+      "JavaScript",
+      "Testing",
+      "Git",
+      "Security"
+    ],
+    "Mobile App Developer": [
+      "REST APIs",
+      "Testing",
+      "Git",
+      "Flutter",
+      "Accessibility"
+    ],
+    "Android Developer": [
+      "Kotlin",
+      "Java",
+      "REST APIs",
+      "Testing",
+      "Git"
+    ],
+    "iOS Developer": [
+      "Swift",
+      "REST APIs",
+      "Testing",
+      "Git",
+      "Accessibility"
+    ],
+    "Flutter Developer": [
+      "Flutter",
+      "REST APIs",
+      "Testing",
+      "Git",
+      "UX research"
+    ],
+    "React Native Developer": [
+      "React Native",
+      "JavaScript",
+      "TypeScript",
+      "REST APIs",
+      "Git"
+    ],
+    "UI/UX Designer": [
+      "Figma",
+      "UX research",
+      "Accessibility",
+      "HTML",
+      "CSS"
+    ],
+    "UX Researcher": [
+      "UX research",
+      "Statistics",
+      "Requirements",
+      "Figma"
+    ],
+    "Product Designer": [
+      "Figma",
+      "UX research",
+      "Product management",
+      "Accessibility"
+    ],
+    "Accessibility Engineer": [
+      "Accessibility",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Test automation"
+    ],
+    "Machine Learning Engineer": [
+      "Python",
+      "Machine learning",
+      "Statistics",
+      "MLOps",
+      "Docker"
+    ],
+    "Deep Learning Engineer": [
+      "Python",
+      "Deep learning",
+      "Mathematics",
+      "Machine learning",
+      "MLOps"
+    ],
+    "Generative AI Engineer": [
+      "Python",
+      "LLMs",
+      "RAG",
+      "Embeddings",
+      "LangChain"
+    ],
+    "LLM Engineer": [
+      "LLMs",
+      "Deep learning",
+      "Python",
+      "NLP",
+      "MLOps"
+    ],
+    "AI Agent Developer": [
+      "LangChain",
+      "LLMs",
+      "REST APIs",
+      "Python",
+      "Testing"
+    ],
+    "Prompt Engineer": [
+      "LLMs",
+      "NLP",
+      "Testing",
+      "Technical writing"
+    ],
+    "RAG Engineer": [
+      "Embeddings",
+      "RAG",
+      "Python",
+      "Databases",
+      "LLMs"
+    ],
+    "NLP Engineer": [
+      "NLP",
+      "Python",
+      "Deep learning",
+      "Embeddings",
+      "Statistics"
+    ],
+    "Computer Vision Engineer": [
+      "Computer vision",
+      "Deep learning",
+      "Python",
+      "C++",
+      "Mathematics"
+    ],
+    "Reinforcement Learning Engineer": [
+      "Reinforcement learning",
+      "Deep learning",
+      "Python",
+      "Mathematics",
+      "Statistics"
+    ],
+    "Speech AI Engineer": [
+      "Audio processing",
+      "NLP",
+      "Deep learning",
+      "Python"
+    ],
+    "MLOps Engineer": [
+      "MLOps",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Python",
+      "Cloud"
+    ],
+    "AI Research Scientist": [
+      "Research",
+      "Deep learning",
+      "Mathematics",
+      "Python",
+      "Statistics"
+    ],
+    "AI Safety Engineer": [
+      "LLMs",
+      "Risk management",
+      "Testing",
+      "Privacy",
+      "Research"
+    ],
+    "Data Scientist": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "Machine learning",
+      "Data quality"
+    ],
+    "Data Engineer": [
+      "Python",
+      "SQL",
+      "ETL",
+      "Spark",
+      "Cloud"
+    ],
+    "Analytics Engineer": [
+      "SQL",
+      "Data modeling",
+      "ETL",
+      "Data quality",
+      "Git"
+    ],
+    "Big Data Engineer": [
+      "Spark",
+      "Kafka",
+      "Python",
+      "SQL",
+      "Cloud"
+    ],
+    "BI Developer": [
+      "SQL",
+      "Power BI",
+      "Data modeling",
+      "ETL"
+    ],
+    "Business Intelligence Analyst": [
+      "SQL",
+      "Tableau",
+      "Excel",
+      "Statistics",
+      "Requirements"
+    ],
+    "Power BI Developer": [
+      "Power BI",
+      "SQL",
+      "ETL",
+      "Data modeling",
+      "Excel"
+    ],
+    "Product Analyst": [
+      "SQL",
+      "Statistics",
+      "Product management",
+      "Tableau"
+    ],
+    "Database Administrator": [
+      "Databases",
+      "SQL",
+      "Linux",
+      "Security",
+      "Observability"
+    ],
+    "Database Developer": [
+      "SQL",
+      "Databases",
+      "Data modeling",
+      "Testing"
+    ],
+    "Data Architect": [
+      "Data modeling",
+      "Databases",
+      "Cloud",
+      "ETL",
+      "Privacy"
+    ],
+    "Data Governance Analyst": [
+      "Privacy",
+      "Data quality",
+      "Risk management",
+      "SQL"
+    ],
+    "Data Quality Engineer": [
+      "Data quality",
+      "Testing",
+      "SQL",
+      "ETL",
+      "Python"
+    ],
+    "Quantitative Analyst": [
+      "Mathematics",
+      "Statistics",
+      "Python",
+      "SQL",
+      "Risk management"
+    ],
+    "DevOps Engineer": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Cloud",
+      "Terraform"
+    ],
+    "Cloud Engineer": [
+      "Cloud",
+      "Networking",
+      "Linux",
+      "Terraform",
+      "Security"
+    ],
+    "Cloud Architect": [
+      "Cloud",
+      "System design",
+      "Networking",
+      "IAM",
+      "Risk management"
+    ],
+    "AWS Engineer": [
+      "Cloud",
+      "IAM",
+      "Terraform",
+      "Linux",
+      "Networking"
+    ],
+    "Azure Engineer": [
+      "Cloud",
+      "IAM",
+      "CI/CD",
+      "Networking",
+      "Observability"
+    ],
+    "Google Cloud Engineer": [
+      "Cloud",
+      "Kubernetes",
+      "Networking",
+      "Terraform",
+      "Data modeling"
+    ],
+    "Site Reliability Engineer": [
+      "Observability",
+      "Linux",
+      "Incident response",
+      "System design",
+      "Python"
+    ],
+    "Platform Engineer": [
+      "Kubernetes",
+      "Terraform",
+      "CI/CD",
+      "Go",
+      "Observability"
+    ],
+    "Infrastructure Engineer": [
+      "Networking",
+      "Linux",
+      "Cloud",
+      "Terraform",
+      "Observability"
+    ],
+    "Network Engineer": [
+      "Networking",
+      "Linux",
+      "Security",
+      "Observability"
+    ],
+    "Network Administrator": [
+      "Networking",
+      "IT support",
+      "Security",
+      "IAM"
+    ],
+    "Systems Administrator": [
+      "Linux",
+      "Networking",
+      "IAM",
+      "IT support",
+      "Observability"
+    ],
+    "Systems Engineer": [
+      "System design",
+      "Linux",
+      "Networking",
+      "Testing",
+      "Requirements"
+    ],
+    "IT Support Specialist": [
+      "IT support",
+      "Networking",
+      "IAM",
+      "Technical writing"
+    ],
+    "Technical Support Engineer": [
+      "IT support",
+      "Linux",
+      "SQL",
+      "REST APIs",
+      "Networking"
+    ],
+    "Release Engineer": [
+      "CI/CD",
+      "Git",
+      "Testing",
+      "Docker",
+      "Agile"
+    ],
+    "Cybersecurity Analyst": [
+      "Security",
+      "Networking",
+      "SIEM",
+      "Incident response",
+      "Linux"
+    ],
+    "SOC Analyst": [
+      "SIEM",
+      "Incident response",
+      "Networking",
+      "Security"
+    ],
+    "Security Engineer": [
+      "Security",
+      "IAM",
+      "Linux",
+      "Networking",
+      "Cloud"
+    ],
+    "Application Security Engineer": [
+      "Security",
+      "Testing",
+      "REST APIs",
+      "CI/CD",
+      "Privacy"
+    ],
+    "Cloud Security Engineer": [
+      "Cloud",
+      "IAM",
+      "Security",
+      "Terraform",
+      "SIEM"
+    ],
+    "Network Security Engineer": [
+      "Networking",
+      "Security",
+      "SIEM",
+      "Linux"
+    ],
+    "DevSecOps Engineer": [
+      "CI/CD",
+      "Security",
+      "Docker",
+      "Kubernetes",
+      "IAM"
+    ],
+    "Incident Responder": [
+      "Incident response",
+      "SIEM",
+      "Linux",
+      "Technical writing"
+    ],
+    "Digital Forensics Analyst": [
+      "Incident response",
+      "Linux",
+      "Privacy",
+      "Technical writing"
+    ],
+    "Threat Intelligence Analyst": [
+      "Research",
+      "SIEM",
+      "Risk management",
+      "Technical writing"
+    ],
+    "Penetration Tester": [
+      "Security",
+      "Networking",
+      "Linux",
+      "Risk management",
+      "Technical writing"
+    ],
+    "IAM Engineer": [
+      "IAM",
+      "Cloud",
+      "Security",
+      "Python"
+    ],
+    "GRC Analyst": [
+      "Risk management",
+      "Privacy",
+      "Security",
+      "Technical writing"
+    ],
+    "Privacy Engineer": [
+      "Privacy",
+      "Security",
+      "Data modeling",
+      "IAM"
+    ],
+    "Security Architect": [
+      "System design",
+      "Security",
+      "IAM",
+      "Cloud",
+      "Risk management"
+    ],
+    "QA Engineer": [
+      "Testing",
+      "SQL",
+      "REST APIs",
+      "Requirements",
+      "Agile"
+    ],
+    "Manual Tester": [
+      "Testing",
+      "Requirements",
+      "Technical writing",
+      "Agile"
+    ],
+    "QA Automation Engineer": [
+      "Test automation",
+      "Testing",
+      "CI/CD",
+      "JavaScript",
+      "Git"
+    ],
+    "SDET": [
+      "Testing",
+      "Test automation",
+      "Python",
+      "CI/CD",
+      "REST APIs"
+    ],
+    "Performance Test Engineer": [
+      "Performance testing",
+      "Observability",
+      "REST APIs",
+      "Python"
+    ],
+    "Embedded Software Engineer": [
+      "Embedded systems",
+      "C programming",
+      "Electronics",
+      "Testing"
+    ],
+    "Firmware Engineer": [
+      "C programming",
+      "Embedded systems",
+      "Electronics",
+      "Git",
+      "Testing"
+    ],
+    "Computer Hardware Engineer": [
+      "Digital design",
+      "Electronics",
+      "C programming",
+      "Testing"
+    ],
+    "FPGA Engineer": [
+      "Digital design",
+      "Electronics",
+      "Testing",
+      "Algorithms"
+    ],
+    "IoT Engineer": [
+      "IoT",
+      "Embedded systems",
+      "Cloud",
+      "Networking",
+      "Security"
+    ],
+    "Robotics Engineer": [
+      "Robotics",
+      "C++",
+      "Python",
+      "Mathematics",
+      "Embedded systems"
+    ],
+    "Autonomous Systems Engineer": [
+      "Robotics",
+      "Computer vision",
+      "C++",
+      "Testing",
+      "Mathematics"
+    ],
+    "Game Developer": [
+      "Game design",
+      "C++",
+      "Algorithms",
+      "Graphics",
+      "Testing"
+    ],
+    "Unity Developer": [
+      "Unity",
+      "C#",
+      "Game design",
+      "Git",
+      "Testing"
+    ],
+    "Unreal Engine Developer": [
+      "Unreal Engine",
+      "C++",
+      "Graphics",
+      "Game design"
+    ],
+    "Graphics Programmer": [
+      "Graphics",
+      "C++",
+      "Mathematics",
+      "Algorithms"
+    ],
+    "AR/VR Developer": [
+      "Unity",
+      "Graphics",
+      "C#",
+      "UX research",
+      "Mathematics"
+    ],
+    "Technical Artist": [
+      "Graphics",
+      "Unity",
+      "Python",
+      "Unreal Engine"
+    ],
+    "Game Designer": [
+      "Game design",
+      "UX research",
+      "Unity",
+      "Statistics"
+    ],
+    "Computer Science Researcher": [
+      "Research",
+      "Algorithms",
+      "Mathematics",
+      "Python",
+      "Technical writing"
+    ],
+    "Algorithm Engineer": [
+      "Algorithms",
+      "C++",
+      "Mathematics",
+      "Testing"
+    ],
+    "HPC Engineer": [
+      "C++",
+      "Linux",
+      "Algorithms",
+      "Mathematics",
+      "Performance testing"
+    ],
+    "Quantum Computing Researcher": [
+      "Mathematics",
+      "Research",
+      "Algorithms",
+      "Python"
+    ],
+    "Bioinformatics Analyst": [
+      "Statistics",
+      "Python",
+      "Data quality",
+      "Research"
+    ],
+    "Computational Scientist": [
+      "Mathematics",
+      "Python",
+      "Research",
+      "Statistics"
+    ],
+    "Computer Science Instructor": [
+      "Algorithms",
+      "Technical writing",
+      "Python",
+      "Research"
+    ],
+    "Business Analyst": [
+      "Requirements",
+      "Excel",
+      "SQL",
+      "Agile"
+    ],
+    "Systems Analyst": [
+      "Requirements",
+      "System design",
+      "SQL",
+      "Technical writing"
+    ],
+    "Technical Product Manager": [
+      "Product management",
+      "Requirements",
+      "Agile",
+      "System design"
+    ],
+    "IT Project Manager": [
+      "Agile",
+      "Risk management",
+      "Requirements",
+      "Technical writing"
+    ],
+    "Scrum Master": [
+      "Agile",
+      "Requirements",
+      "Risk management"
+    ],
+    "Engineering Manager": [
+      "Agile",
+      "System design",
+      "Product management",
+      "Risk management"
+    ],
+    "Solutions Architect": [
+      "System design",
+      "Cloud",
+      "Requirements",
+      "REST APIs",
+      "Security"
+    ],
+    "Solutions Engineer": [
+      "REST APIs",
+      "Requirements",
+      "Technical writing",
+      "Cloud"
+    ],
+    "Technical Writer": [
+      "Technical writing",
+      "Git",
+      "REST APIs",
+      "Requirements"
+    ],
+    "Developer Advocate": [
+      "Technical writing",
+      "Git",
+      "REST APIs",
+      "Python"
+    ],
+    "ERP Developer": [
+      "ERP",
+      "Python",
+      "SQL",
+      "REST APIs"
+    ],
+    "Odoo Developer": [
+      "ERP",
+      "Python",
+      "SQL",
+      "JavaScript",
+      "Testing"
+    ],
+    "Salesforce Developer": [
+      "CRM",
+      "REST APIs",
+      "JavaScript",
+      "Testing"
+    ],
+    "IT Consultant": [
+      "Requirements",
+      "Cloud",
+      "Risk management",
+      "Technical writing"
+    ]
+  },
+  "aliases": {
+    "Machine learning": [
+      "ML"
+    ],
+    "Power BI": [
+      "PowerBI"
+    ],
+    "REST APIs": [
+      "REST",
+      "REST API",
+      "RESTful"
+    ],
+    "Testing": [
+      "pytest",
+      "unit tests"
+    ],
+    "JavaScript": [
+      "JS"
+    ],
+    "React": [
+      "React.js"
+    ],
+    "SQL": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "Algorithms": [
+      "data structures",
+      "DSA"
+    ],
+    "System design": [
+      "distributed systems",
+      "software architecture"
+    ],
+    "Java": [
+      "Spring Boot"
+    ],
+    "C++": [
+      "CPP"
+    ],
+    "C programming": [
+      "embedded C"
+    ],
+    "C#": [
+      ".NET",
+      "ASP.NET"
+    ],
+    "Go": [
+      "Golang"
+    ],
+    "Node.js": [
+      "NodeJS",
+      "Express.js"
+    ],
+    "PHP": [
+      "Laravel"
+    ],
+    "Kotlin": [
+      "Android"
+    ],
+    "Swift": [
+      "SwiftUI",
+      "iOS"
+    ],
+    "Flutter": [
+      "Dart"
+    ],
+    "Accessibility": [
+      "WCAG"
+    ],
+    "UX research": [
+      "usability testing"
+    ],
+    "Figma": [
+      "wireframing"
+    ],
+    "Linux": [
+      "Unix",
+      "Bash"
+    ],
+    "Networking": [
+      "TCP/IP",
+      "CCNA"
+    ],
+    "Cloud": [
+      "AWS",
+      "Azure",
+      "GCP",
+      "Google Cloud"
+    ],
+    "Kubernetes": [
+      "K8s"
+    ],
+    "Terraform": [
+      "infrastructure as code"
+    ],
+    "CI/CD": [
+      "GitHub Actions",
+      "Jenkins",
+      "GitLab CI"
+    ],
+    "Observability": [
+      "monitoring",
+      "Prometheus",
+      "Grafana"
+    ],
+    "Databases": [
+      "database design",
+      "Postgres",
+      "NoSQL",
+      "MongoDB"
+    ],
+    "ETL": [
+      "ELT",
+      "Airflow",
+      "data pipelines"
+    ],
+    "Spark": [
+      "PySpark",
+      "Apache Spark"
+    ],
+    "Kafka": [
+      "stream processing"
+    ],
+    "Data modeling": [
+      "dbt",
+      "dimensional modeling"
+    ],
+    "Data quality": [
+      "data validation"
+    ],
+    "Deep learning": [
+      "PyTorch",
+      "TensorFlow",
+      "Keras"
+    ],
+    "NLP": [
+      "natural language processing"
+    ],
+    "Computer vision": [
+      "OpenCV",
+      "object detection"
+    ],
+    "LLMs": [
+      "large language models",
+      "prompt engineering",
+      "transformers"
+    ],
+    "MLOps": [
+      "MLflow",
+      "model deployment"
+    ],
+    "Audio processing": [
+      "speech recognition",
+      "DSP"
+    ],
+    "Security": [
+      "cybersecurity",
+      "information security"
+    ],
+    "SIEM": [
+      "Splunk",
+      "Sentinel"
+    ],
+    "Incident response": [
+      "digital forensics"
+    ],
+    "IAM": [
+      "identity management",
+      "SSO"
+    ],
+    "Risk management": [
+      "GRC",
+      "risk assessment"
+    ],
+    "Privacy": [
+      "data protection"
+    ],
+    "Test automation": [
+      "Selenium",
+      "Playwright",
+      "Cypress"
+    ],
+    "Performance testing": [
+      "JMeter",
+      "k6"
+    ],
+    "Embedded systems": [
+      "microcontrollers",
+      "RTOS",
+      "Arduino"
+    ],
+    "Electronics": [
+      "PCB",
+      "circuit design"
+    ],
+    "Digital design": [
+      "FPGA",
+      "Verilog",
+      "VHDL"
+    ],
+    "Robotics": [
+      "ROS",
+      "ROS2"
+    ],
+    "IoT": [
+      "MQTT",
+      "internet of things"
+    ],
+    "Unreal Engine": [
+      "UE5"
+    ],
+    "Graphics": [
+      "OpenGL",
+      "Vulkan",
+      "DirectX"
+    ],
+    "Game design": [
+      "level design"
+    ],
+    "Research": [
+      "scientific computing"
+    ],
+    "Mathematics": [
+      "linear algebra",
+      "calculus"
+    ],
+    "Product management": [
+      "product strategy"
+    ],
+    "Agile": [
+      "Scrum",
+      "Kanban"
+    ],
+    "Requirements": [
+      "business analysis",
+      "user stories"
+    ],
+    "Technical writing": [
+      "documentation"
+    ],
+    "IT support": [
+      "help desk",
+      "troubleshooting"
+    ],
+    "ERP": [
+      "Odoo",
+      "SAP"
+    ],
+    "CRM": [
+      "Salesforce"
+    ],
+    "Blockchain": [
+      "Solidity",
+      "smart contracts"
+    ]
+  },
+  "sample": "I used Python and SQL to analyze customer orders. I built Excel pivot tables and weekly sales reports for the operations team."
+}

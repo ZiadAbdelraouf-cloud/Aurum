@@ -1,5 +1,5 @@
 """Aurum local career studio API."""
-import json, os, secrets, sys, time, subprocess, copy, webbrowser
+import json, os, secrets, sys, time, subprocess, copy
 from pathlib import Path
 from collections import deque
 from pydantic import BaseModel, ConfigDict, Field
@@ -123,8 +123,6 @@ def work(fn,*args):
 
 ROUTES={"/api/analyze":(Profile,analyze),"/api/answer":(Reply,answer),
         "/api/restart":(Update,restart),"/api/task":(Task,toggle)}
-ASSETS={"/practice.js":("practice.js","text/javascript"),"/":("index.html","text/html; charset=utf-8"),"/style.css":("style.css","text/css"),
-        "/app.js":("app.js","text/javascript"),"/mark.svg":("mark.svg","image/svg+xml")}
 SECURITY={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff",
         "X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Cross-Origin-Resource-Policy":"same-origin",
         "Permissions-Policy":"camera=(), microphone=(), geolocation=()",
@@ -184,9 +182,6 @@ class Handler(BaseHTTPRequestHandler):
         try:
             post=self.command=="POST"
             size=verify(self.headers,self.path,post)
-            if not post and self.path in ASSETS:
-                name,mime=ASSETS[self.path]
-                return self.send_data(200,(ROOT.parents[1]/"frontend"/name).read_bytes(),mime)
             cookie=SimpleCookie(self.headers.get("Cookie","")).get("studio")
             body=self.rfile.read(size) if post else None
             if post and len(body)!=size: raise HTTPException(400,"Incomplete request.")
@@ -223,7 +218,6 @@ if __name__=="__main__":
     if os.getenv("CAREER_AI")=="1": engine=load_ai()
     with LocalServer(("127.0.0.1",PORT),Handler) as server:
         print("Aurum ready at",BASE,flush=True)
-        if os.getenv("STUDIO_OPEN")=="1": webbrowser.open(BASE)
         try: server.serve_forever()
         except KeyboardInterrupt: pass
 

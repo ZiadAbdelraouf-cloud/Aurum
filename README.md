@@ -37,9 +37,9 @@ Aurum turns a CV and a target job into a study plan and a mock interview. For ex
 
 | Component | Technologies and purpose |
 | --- | --- |
-| [Frontend](frontend) | HTML, CSS and JavaScript for the carbon and gold dashboard |
-| [Backend](backend/app) | Python, Pydantic for input validation and pypdf for text extraction |
-| [Hosted practice](api/index.py) | Vercel Python function for keyword matching and browser-based interview self-assessment |
+| [Frontend](frontend) | Next.js, React, TypeScript and CSS for the carbon and gold dashboard |
+| [Backend](pages/api) | Node.js 24, Next.js API routes and unpdf for text extraction |
+| [Hosted practice](lib/coach.ts) | Node.js on Vercel for keyword matching and browser-based interview self-assessment |
 | GPU inference | Qwen3-4B-Instruct-2507, PyTorch and Transformers for structured coaching and feedback |
 | Retrieval-augmented generation (RAG) | MiniLM embeddings, FAISS retrieval and LangChain to bring relevant CV excerpts and skill cards into the model prompt |
 
@@ -51,28 +51,28 @@ The live demo runs in **practice mode**. Use Colab or a local GPU to run Qwen.
 
 ### Local practice mode
 
-With Python 3.12 installed, run these commands in Windows PowerShell from the repository root.
+Install Node.js 24 and run these commands from the repository root.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -v
-python -m backend.app.server
+```sh
+npm install
+npm test
+npm run dev
 ```
 
-Open [Aurum on localhost](http://127.0.0.1:8765). Keep the local server bound to the loopback address.
+Open [Aurum on localhost](http://127.0.0.1:3000). For a production build, use `npm run build` followed by `npm start`.
 
 ### Qwen on Google Colab or a local GPU
 
 - **Colab** — Download [Aurum_Colab.ipynb](notebooks/Aurum_Colab.ipynb), upload it to [Google Colab](https://colab.research.google.com/), select a T4 GPU and run all cells.
-- **Local GPU** — Install CUDA-enabled PyTorch in the virtual environment, then run the following commands in place of the final server command above.
+- **Local GPU** — Create a Python 3.12 virtual environment, activate it and install CUDA-enabled PyTorch. In PowerShell, run the optional inference worker on loopback.
 
 ```powershell
 python -m pip install -r requirements-runtime.txt
 $env:CAREER_AI = "1"
 python -m backend.app.server
 ```
+
+In a second PowerShell terminal set `$env:CAREER_AI = "1"` and run `npm run dev`. Open the web interface on port 3000. The Python worker on port 8765 is only for local inference. Vercel uses Node.js practice mode.
 
 ---
 
@@ -104,7 +104,7 @@ The live Data Analyst demo checks five requirements. Adding Power BI to the samp
 | Sample CV with SQL, Excel and Python | 3 of 5 | 60% | Power BI and statistics |
 | Same skills plus Power BI | 4 of 5 | 80% | Statistics |
 
-The second test opened a three-question interview starting with statistics. All **11 [backend tests](backend/tests)** passed locally, including coverage of the 131 preset roles.
+The second test opened a three-question interview starting with statistics. The [Node.js tests](tests) cover all 131 preset roles, input validation, skill matching, PDF extraction and interview progress.
 
 Skill match measures how many required skills appear in the CV. Keyword matching can miss context, so use the result for practice only. It cannot establish proficiency or suitability for hiring.
 

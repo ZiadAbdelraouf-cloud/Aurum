@@ -14,3 +14,8 @@ node_modules/
 .vscode/
 .DS_Store
 Aurum-report.json
+
+.next/
+next-env.d.ts
+*.tsbuildinfo
+out/
