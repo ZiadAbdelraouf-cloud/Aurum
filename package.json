@@ -1,6 +1,7 @@
 {
   "name": "aurum-career-studio",
   "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev --webpack -H 127.0.0.1",
     "build": "npm test && next build --webpack",
