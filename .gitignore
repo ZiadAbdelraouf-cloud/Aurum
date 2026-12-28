@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.vercel/
+*.pdf
+*.zip
+*.whl
+*.log
+node_modules/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Aurum-report.json

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurum — Career Studio</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/practice.js" defer></script><script src="/app.js" defer></script></head>
+<body><header><div class="bar wrap"><a class="brand" href="#overview"><img src="/mark.svg" alt="">Aurum</a>
+<nav><a href="#overview" data-icon="grid">Overview</a><a href="#roadmap" data-icon="map">Roadmap</a><a href="#interview" data-icon="mic">Interview</a></nav>
+<div class="tools"><button id="mode" data-act="info"><span class="dot"></span><span id="engine">Connecting</span></button><button class="round" data-act="settings" aria-label="Session settings" data-icon="gear"></button></div></div></header>
+<main class="wrap"><div id="page" aria-live="polite">Loading your workspace…</div></main>
+<footer class="wrap"><span data-icon="lock">Private session &nbsp;·&nbsp; 30 min idle timeout</span><button data-act="clear">Clear session</button></footer>
+<dialog id="profile"><form id="form"><div class="row"><h2>New analysis</h2><button type="button" data-act="close" class="round" data-icon="close" aria-label="Close"></button></div>
+<p>Use redacted or sample data. Analysis and PDFs are sent to the server for processing.</p>
+<label for="field">Career field</label><select id="field"></select>
+<label for="role">Target role</label><select id="role"></select><input id="custom" placeholder="Enter your job title" maxlength="100" hidden aria-label="Custom job title">
+<div id="preset"></div><label for="cv">CV or experience</label>
+<label class="upload" for="file" data-icon="upload"><span id="filename">Upload a searchable PDF · 4 MB max</span><input type="file" id="file" accept=".pdf,application/pdf"></label>
+<textarea id="cv" minlength="20" maxlength="30000" rows="5" required placeholder="Or paste your CV, skills and experience here…"></textarea>
+<label for="jd" id="jdlabel">Job description (optional)</label><textarea id="jd" maxlength="5000" rows="3" placeholder="Recognized skills here replace the preset requirements."></textarea>
+<details><summary>View supported skills</summary><p id="catalog"></p></details>
+<div class="row"><button type="button" data-act="sample">Use sample CV</button><button class="gold" type="submit">Analyze CV →</button></div>
+</form></dialog>
+<dialog id="panel"><div id="panelBody"></div></dialog>
+<div id="message" role="status" hidden></div></body></html>
