@@ -112,7 +112,6 @@ export default async function handler(
       return res.json({
         ...metadata,
         model: hosted ? modelName : null,
-        state: analyze({ role: "Data Analyst", cv: metadata.sample }, true),
       });
     let input: unknown;
     try {

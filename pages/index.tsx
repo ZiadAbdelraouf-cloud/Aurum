@@ -74,6 +74,9 @@ export default function Home() {
       setRoute(hash === "roadmap" || hash === "interview" ? hash : "overview");
       window.scrollTo(0, 0);
     };
+    // A newly opened tab starts on Overview, even after reloading an interview.
+    if (location.hash === "#interview" || location.hash === "#roadmap")
+      history.replaceState(history.state, "", location.pathname + location.search + "#overview");
     onHash();
     window.addEventListener("hashchange", onHash);
     let timer: number;
@@ -94,7 +97,8 @@ export default function Home() {
           if (inColab() && window.parent === window && info.model && pairing())
             share(true);
           setMeta(info);
-          set(state);
+          // Never display another tab's notebook report on entry.
+          set(null);
           wait("");
         }
       })

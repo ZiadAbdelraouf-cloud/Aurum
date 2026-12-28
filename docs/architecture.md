@@ -4,10 +4,10 @@
 
 The Vercel project uses the repository root. Next.js renders the React interface in pages/index.tsx and serves Node.js routes from pages/api/[op].ts. The build runs the Node tests first. Use the Next.js preset. Practice mode requires no API key or database. Leave the local CUDA dependencies out of the deployment.
 
-1. GET /api/session returns presets and a fictional example.
+1. GET /api/session returns role presets, optional sample text and a null report. Opening the page never runs an analysis.
 2. POST /api/pdf accepts a searchable PDF up to 4 MB and 10 pages. Use trusted files only. It has no OCR.
 3. POST /api/analyze validates the inputs and returns the role, skill matches, practice cards and roadmap. A supplied description replaces the preset requirements.
-4. With AURUM_HF_TOKEN configured, Node sends up to 6,000 CV characters, the role, skills, gaps and three question examples to the private Gradio Space. The UI labels an analysis as Qwen only after validated output. The opening example does not consume GPU time.
+4. With AURUM_HF_TOKEN configured, Node sends up to 6,000 CV characters, the role, skills, gaps and three question examples to the private Gradio Space. The UI labels an analysis as Qwen only after validated output. The empty overview does not consume GPU time.
 5. POST /api/answer sends one answer and question with server-selected criteria. Node computes the score from three validated booleans. A failed submission leaves the draft ungraded.
 6. The browser records answers, updates the plan and creates the JSON export. Reloading resets the hosted demo. The server does not persist CV files or interview data. Hosting infrastructure may retain request metadata.
 

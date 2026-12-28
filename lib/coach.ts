@@ -35,6 +35,7 @@ export const metadata = {
   sample: catalog.sample,
   hosted: true,
   model: null,
+  state: null,
 };
 function words(text: string) {
   return new Set(text.toLowerCase().match(/[\p{L}\p{N}_]+/gu));

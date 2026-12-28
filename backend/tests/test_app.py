@@ -35,7 +35,10 @@ class Tests(unittest.TestCase):
             self.assertIsNone(c.question)
             self.assertIsNone(c.report()["average"])
     def test_isolation(self):
-        other,_=app.bootstrap(None)
+        self.assertIsNone(self.base['state'])
+        other,meta=app.bootstrap(None)
+        self.assertIsNone(meta['state'])
+        app.dispatch('/api/analyze',other,json.dumps(dict(cv=app.sample,role='Data Analyst')).encode())
         self.send('clear')
         self.assertIsNone(app.bootstrap(self.key)[1]['state'])
         self.assertTrue(app.bootstrap(other)[1]['state'])

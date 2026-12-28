@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import { metadata as m, analyze, InvalidProfile } from "../lib/coach.ts";
 import { update } from "../lib/practice.ts";
 const input = { cv: m.sample, role: "Data Analyst" };
+test("opening Aurum shows no score until a CV is submitted", () => {
+  assert.equal(m.state, null);
+  assert.equal(Object.hasOwn(m, "coverage"), false);
+  assert.equal(analyze(input).coverage, 60);
+  assert.equal(m.state, null);
+});
 test("all career paths have three complete rubrics", () => {
   assert.equal(Object.keys(m.roles).length, 131);
   assert.equal(m.skills.length, 83);

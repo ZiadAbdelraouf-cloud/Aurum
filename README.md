@@ -43,7 +43,7 @@ Aurum turns a CV and a target job into a study plan and a mock interview. For ex
 | GPU inference | Qwen3-4B-Instruct-2507, PyTorch and Transformers for structured coaching and feedback |
 | Retrieval-augmented generation (RAG) | MiniLM embeddings, FAISS retrieval and LangChain to bring relevant CV excerpts and skill cards into the model prompt |
 
-Select **New analysis** on the live site. The opening example uses practice data. When the private Space is configured, the server asks Qwen for a CV tip and three interview questions. Qwen grades subsequent answers against three criteria. You can close Colab. Free GPU capacity is limited, and the first request may take longer after inactivity. If a new analysis falls back to practice, check the warning and try again later. If grading fails, keep the draft and retry.
+Select **New analysis** on the live site. The Career overview starts empty. Choose **Add your CV** to enter a profile or select **Use sample CV** for an optional example. When the private Space is configured, the server asks Qwen for a CV tip and three interview questions. Qwen grades subsequent answers against three criteria. You can close Colab. Free GPU capacity is limited, and the first request may take longer after inactivity. If a new analysis falls back to practice, check the warning and try again later. If grading fails, keep the draft and retry.
 
 For the separate Colab workflow, run all cells on a T4 and open Aurum from the final cell. An explicitly paired notebook takes priority in that browser profile. Choose **Disconnect homepage** in the notebook-launched tab and reload the homepage to return to server inference.
 

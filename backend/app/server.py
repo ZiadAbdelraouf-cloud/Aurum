@@ -105,9 +105,7 @@ def bootstrap(cookie):
     if key not in sessions:
         if len(sessions)>=64: raise HTTPException(503,"Local session limit reached.")
         key=secrets.token_urlsafe(32)
-        c=Coach()
-        c.start(sample,"Data Analyst")
-        sessions[key]=dict(coach=c,demo=True,done=[],version=secrets.token_hex(10))
+        sessions[key]=dict(coach=None,demo=False,done=[],version=secrets.token_hex(10))
     entry=sessions[key]
     entry["seen"]=time.monotonic()
     return key,dict(roles=ROLES,groups=GROUPS,skills=list(CARDS),model=MODEL if engine[1] else None,

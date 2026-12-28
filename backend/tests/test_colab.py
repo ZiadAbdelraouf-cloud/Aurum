@@ -17,6 +17,7 @@ class NotebookBridge(unittest.TestCase):
         call=self.session((None,None))
         meta=call('session',{})['value']
         self.assertIsNone(meta['model'])
+        self.assertIsNone(meta['state'])
         self.assertEqual(len(meta['roles']),131)
         cv=call('pdf',{'pdf':base64.b64encode(pdf_fixture()).decode()})['value']['text']
         s=call('analyze',dict(cv=cv,role='Data Analyst'))['value']
@@ -36,6 +37,7 @@ class NotebookBridge(unittest.TestCase):
             def invoke(self,data):
                 return dict(skills=['Python'],tip='Test tip',question='A question?',feedback='Example',met=[True,True,False])
         call=self.session((None,Fake()))
+        self.assertIsNone(call('session',{})['value']['state'])
         self.assertEqual(call('session',{})['value']['model'],'Qwen/Qwen3-4B-Instruct-2507')
         s=call('analyze',dict(cv='Used Python for dashboard development',role='Data Analyst'))['value']
         self.assertEqual(s['question'],'A question?')
